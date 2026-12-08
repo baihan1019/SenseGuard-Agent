@@ -1,0 +1,171 @@
+{
+  "case_id": "case3",
+  "title": "长排线 470pF 重容性负载自激振荡抑制与封装防删库护栏校验",
+  "description": "4MHz 单位增益缓冲器 (TP5551-TR, Rout=120R) 直接驱动 470pF 长排线容性负载导致高频谐振尖峰 (>6dB) 与阶跃过冲振铃。Agent 自动计算并插入 E96 隔离电阻 Riso 消除谐振，同时执行封装/LCSC 防删库回滚验证。",
+  "case_name": "case3_capacitive_stability",
+  "healed": true,
+  "iterations_run": 2,
+  "initial_metrics": {
+    "passed": false,
+    "failure_codes": [
+      "PASSBAND_PEAKING_EXCEEDED",
+      "OPAMP_CAPACITIVE_RINGING"
+    ],
+    "ac": {
+      "gain_100hz_db": -0.0001,
+      "gain_100hz_linear": 1.0,
+      "target_gain": 1.0,
+      "gain_error_pct": -0.001,
+      "gain_500khz_db": 0.1878,
+      "atten_500khz_db": -0.1879,
+      "passband_peaking_db": 6.3864,
+      "peak_freq_hz": 2928644.56
+    },
+    "tran": {
+      "v_step_final_v": 1.99998,
+      "v_step_peak_v": 2.056525,
+      "overshoot_pct": 5.654,
+      "ringing_cycles": 1.0
+    }
+  },
+  "final_metrics": {
+    "passed": true,
+    "failure_codes": [],
+    "ac": {
+      "gain_100hz_db": -0.0001,
+      "gain_100hz_linear": 1.0,
+      "target_gain": 1.0,
+      "gain_error_pct": -0.001,
+      "gain_500khz_db": -0.2709,
+      "atten_500khz_db": 0.2708,
+      "passband_peaking_db": 0.0,
+      "peak_freq_hz": 100.0
+    },
+    "tran": {
+      "v_step_final_v": 1.99998,
+      "v_step_peak_v": 2.000018,
+      "overshoot_pct": 0.004,
+      "ringing_cycles": 0.0
+    }
+  },
+  "final_topology": {
+    "opamp_part": "TP5551-TR",
+    "rg_ohm": 2000.0,
+    "rf_ohm": 18000.0,
+    "c_fb_f": null,
+    "r_in_aa_ohm": null,
+    "c_in_aa_f": null,
+    "r_iso_ohm": 220.0,
+    "c_filt_f": null,
+    "c_load_f": 4.7e-10
+  },
+  "iteration_history": [
+    {
+      "iteration": 1,
+      "action": "Round 1: Baseline unhealed SPICE verification",
+      "r_iso_ohm": 0.01,
+      "c_filt_f": null,
+      "rg_ohm": 2000.0,
+      "rf_ohm": 18000.0,
+      "c_fb_f": null,
+      "r_in_aa_ohm": null,
+      "c_in_aa_f": null,
+      "passed": false,
+      "failure_codes": [
+        "PASSBAND_PEAKING_EXCEEDED",
+        "OPAMP_CAPACITIVE_RINGING"
+      ],
+      "ac_metrics": {
+        "gain_100hz_db": -0.0001,
+        "gain_100hz_linear": 1.0,
+        "target_gain": 1.0,
+        "gain_error_pct": -0.001,
+        "gain_500khz_db": 0.1878,
+        "atten_500khz_db": -0.1879,
+        "passband_peaking_db": 6.3864,
+        "peak_freq_hz": 2928644.56
+      },
+      "tran_metrics": {
+        "v_step_final_v": 1.99998,
+        "v_step_peak_v": 2.056525,
+        "overshoot_pct": 5.654,
+        "ringing_cycles": 1.0
+      }
+    },
+    {
+      "iteration": 2,
+      "action": "Insert/increase isolation R_ISO=220R(C22962) to damp 470pF capacitive load",
+      "r_iso_ohm": 220.0,
+      "c_filt_f": null,
+      "rg_ohm": 2000.0,
+      "rf_ohm": 18000.0,
+      "c_fb_f": null,
+      "r_in_aa_ohm": null,
+      "c_in_aa_f": null,
+      "passed": true,
+      "failure_codes": [],
+      "ac_metrics": {
+        "gain_100hz_db": -0.0001,
+        "gain_100hz_linear": 1.0,
+        "target_gain": 1.0,
+        "gain_error_pct": -0.001,
+        "gain_500khz_db": -0.2709,
+        "atten_500khz_db": 0.2708,
+        "passband_peaking_db": 0.0,
+        "peak_freq_hz": 100.0
+      },
+      "tran_metrics": {
+        "v_step_final_v": 1.99998,
+        "v_step_peak_v": 2.000018,
+        "overshoot_pct": 0.004,
+        "ringing_cycles": 0.0
+      }
+    }
+  ],
+  "final_bom": [
+    {
+      "designator": "U1",
+      "comment": "TP5551-TR",
+      "value": "TP5551-TR",
+      "footprint": "SOT-23-5",
+      "lcsc": "C194366",
+      "basic_library": true,
+      "spec": "GBW=4.0MHz, Rout=120R",
+      "quantity": 1
+    },
+    {
+      "designator": "R_ISO",
+      "comment": "0603WAF2200T5E",
+      "value": "220R",
+      "footprint": "R0603",
+      "lcsc": "C22962",
+      "basic_library": true,
+      "spec": "E96 1% Charge-Bucket Isolation",
+      "quantity": 1
+    }
+  ],
+  "eda_sync": {
+    "sync_mode": "offline_netlist_json_adapter",
+    "cli_installed": true,
+    "cli_connected": false,
+    "backup_dir": ".backup\\20261208_230649_548276",
+    "validated_components": {
+      "project_sync.json": 2,
+      "schematic_sync.esch2": 2,
+      "verified_bom.csv": 2
+    }
+  },
+  "guardrail_destructive_test": {
+    "guardrail_verified": true,
+    "rollback_triggered": true,
+    "restored_byte_for_byte": true,
+    "violations": [
+      "[project_sync.json] Component 'U1' has missing or invalid Footprint: ''"
+    ]
+  },
+  "artifacts": {
+    "transient_comparison_png": "evidence/case3/transient_comparison.png",
+    "ac_bode_comparison_png": "evidence/case3/ac_bode_comparison.png",
+    "verified_bom_csv": "evidence/case3/eda_sync/verified_bom.csv"
+  }
+}

@@ -1,0 +1,49 @@
+{"type": "DOCHEAD", "version": "3.0", "docType": "SCH", "title": "case2_adc_kickback"}
+{"type": "COMPONENT", "id": "sgcomp0000000001", "x": 100, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "MCP6001T-I/OT", "FootprintName": "SOT-23-5", "SymbolName": "U1", "LCSC": "C116492"}}
+{"type": "ATTR", "id": "sgattr0001000001", "parentId": "sgcomp0000000001", "key": "Designator", "value": "U1", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0001000002", "parentId": "sgcomp0000000001", "key": "Value", "value": "MCP6001T-I/OT", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0001000003", "parentId": "sgcomp0000000001", "key": "Footprint", "value": "SOT-23-5", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0001000004", "parentId": "sgcomp0000000001", "key": "LCSC", "value": "C116492", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0001000005", "parentId": "sgcomp0000000001", "key": "Supplier Part", "value": "C116492", "zIndex": 2}
+{"type": "COMPONENT", "id": "sgcomp0000000002", "x": 260, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "0603WAF1501T5E", "FootprintName": "R0603", "SymbolName": "R_AA", "LCSC": "C22843"}}
+{"type": "ATTR", "id": "sgattr0002000001", "parentId": "sgcomp0000000002", "key": "Designator", "value": "R_AA", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0002000002", "parentId": "sgcomp0000000002", "key": "Value", "value": "1.5k", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0002000003", "parentId": "sgcomp0000000002", "key": "Footprint", "value": "R0603", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0002000004", "parentId": "sgcomp0000000002", "key": "LCSC", "value": "C22843", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0002000005", "parentId": "sgcomp0000000002", "key": "Supplier Part", "value": "C22843", "zIndex": 2}
+{"type": "COMPONENT", "id": "sgcomp0000000003", "x": 420, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "CL10C103JB8NNNC", "FootprintName": "C0603", "SymbolName": "C_AA", "LCSC": "C57112"}}
+{"type": "ATTR", "id": "sgattr0003000001", "parentId": "sgcomp0000000003", "key": "Designator", "value": "C_AA", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0003000002", "parentId": "sgcomp0000000003", "key": "Value", "value": "10nF C0G", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0003000003", "parentId": "sgcomp0000000003", "key": "Footprint", "value": "C0603", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0003000004", "parentId": "sgcomp0000000003", "key": "LCSC", "value": "C57112", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0003000005", "parentId": "sgcomp0000000003", "key": "Supplier Part", "value": "C57112", "zIndex": 2}
+{"type": "COMPONENT", "id": "sgcomp0000000004", "x": 580, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "0603WAF2001T5E", "FootprintName": "R0603", "SymbolName": "RG", "LCSC": "C22975"}}
+{"type": "ATTR", "id": "sgattr0004000001", "parentId": "sgcomp0000000004", "key": "Designator", "value": "RG", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0004000002", "parentId": "sgcomp0000000004", "key": "Value", "value": "2k", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0004000003", "parentId": "sgcomp0000000004", "key": "Footprint", "value": "R0603", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0004000004", "parentId": "sgcomp0000000004", "key": "LCSC", "value": "C22975", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0004000005", "parentId": "sgcomp0000000004", "key": "Supplier Part", "value": "C22975", "zIndex": 2}
+{"type": "COMPONENT", "id": "sgcomp0000000005", "x": 740, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "0603WAF1802T5E", "FootprintName": "R0603", "SymbolName": "RF", "LCSC": "C25809"}}
+{"type": "ATTR", "id": "sgattr0005000001", "parentId": "sgcomp0000000005", "key": "Designator", "value": "RF", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0005000002", "parentId": "sgcomp0000000005", "key": "Value", "value": "18k", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0005000003", "parentId": "sgcomp0000000005", "key": "Footprint", "value": "R0603", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0005000004", "parentId": "sgcomp0000000005", "key": "LCSC", "value": "C25809", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0005000005", "parentId": "sgcomp0000000005", "key": "Supplier Part", "value": "C25809", "zIndex": 2}
+{"type": "COMPONENT", "id": "sgcomp0000000006", "x": 900, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "CL10C102JB8NNNC", "FootprintName": "C0603", "SymbolName": "C_FB", "LCSC": "C1588"}}
+{"type": "ATTR", "id": "sgattr0006000001", "parentId": "sgcomp0000000006", "key": "Designator", "value": "C_FB", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0006000002", "parentId": "sgcomp0000000006", "key": "Value", "value": "1nF C0G", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0006000003", "parentId": "sgcomp0000000006", "key": "Footprint", "value": "C0603", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0006000004", "parentId": "sgcomp0000000006", "key": "LCSC", "value": "C1588", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0006000005", "parentId": "sgcomp0000000006", "key": "Supplier Part", "value": "C1588", "zIndex": 2}
+{"type": "COMPONENT", "id": "sgcomp0000000007", "x": 1060, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "0603WAF1000T5E", "FootprintName": "R0603", "SymbolName": "R_ISO", "LCSC": "C22775"}}
+{"type": "ATTR", "id": "sgattr0007000001", "parentId": "sgcomp0000000007", "key": "Designator", "value": "R_ISO", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0007000002", "parentId": "sgcomp0000000007", "key": "Value", "value": "100R", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0007000003", "parentId": "sgcomp0000000007", "key": "Footprint", "value": "R0603", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0007000004", "parentId": "sgcomp0000000007", "key": "LCSC", "value": "C22775", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0007000005", "parentId": "sgcomp0000000007", "key": "Supplier Part", "value": "C22775", "zIndex": 2}
+{"type": "COMPONENT", "id": "sgcomp0000000008", "x": 1220, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "CL10C102JB8NNNC", "FootprintName": "C0603", "SymbolName": "C_FILT", "LCSC": "C1588"}}
+{"type": "ATTR", "id": "sgattr0008000001", "parentId": "sgcomp0000000008", "key": "Designator", "value": "C_FILT", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0008000002", "parentId": "sgcomp0000000008", "key": "Value", "value": "1nF C0G", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0008000003", "parentId": "sgcomp0000000008", "key": "Footprint", "value": "C0603", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0008000004", "parentId": "sgcomp0000000008", "key": "LCSC", "value": "C1588", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0008000005", "parentId": "sgcomp0000000008", "key": "Supplier Part", "value": "C1588", "zIndex": 2}

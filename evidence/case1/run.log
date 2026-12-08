@@ -1,0 +1,9 @@
+=== case1: 微弱传感器 10 倍信号调理与 500kHz 开关噪声抑制 ===
+Healed: True | Iterations: 2
+Initial FAIL codes: ['GAIN_ERROR_OUT_OF_SPEC', 'NOISE_ATTENUATION_INSUFFICIENT', 'ADC_KICKBACK_SETTLING_FAIL']
+Initial AC  : {'gain_100hz_db': 19.2749, 'gain_100hz_linear': 9.1991, 'target_gain': 10.0, 'gain_error_pct': -8.0086, 'gain_500khz_db': 5.9066, 'atten_500khz_db': 13.3683, 'passband_peaking_db': 0.0, 'peak_freq_hz': 100.0}
+Initial TRAN: {'v_ideal_v': 2.0, 'v_csh_end_v': 1.841138, 'lsb_mv': 0.8057, 'settling_error_signed_mv': -158.8618, 'settling_error_mv': 158.8618, 'settling_error_lsb': 197.181, 'kickback_droop_mv': 1039.38, 'kickback_droop_lsb': 1290.09, 'acq_window_start_us': 100.0, 'acq_window_end_us': 101.0}
+Final   AC  : {'gain_100hz_db': 19.9981, 'gain_100hz_linear': 9.9978, 'target_gain': 10.0, 'gain_error_pct': -0.0219, 'gain_500khz_db': -33.547, 'atten_500khz_db': 53.5451, 'passband_peaking_db': 0.0, 'peak_freq_hz': 100.0}
+Final   TRAN: {'v_ideal_v': 2.0, 'v_csh_end_v': 2.000032, 'lsb_mv': 0.8057, 'settling_error_signed_mv': 0.0319, 'settling_error_mv': 0.0319, 'settling_error_lsb': 0.04, 'kickback_droop_mv': 28.157, 'kickback_droop_lsb': 34.95, 'acq_window_start_us': 100.0, 'acq_window_end_us': 101.0}
+Guardrail   : {'guardrail_verified': True, 'rollback_triggered': True, 'restored_byte_for_byte': True, 'violations': ["[project_sync.json] Component 'U1' has missing or invalid Footprint: ''"]}
+Plots       : evidence/case1/transient_comparison.png, evidence/case1/ac_bode_comparison.png

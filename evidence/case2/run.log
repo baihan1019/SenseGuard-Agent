@@ -1,0 +1,9 @@
+=== case2: 100kSPS 12-bit SAR ADC 采样反冲 (Kickback) 建立误差自愈 ===
+Healed: True | Iterations: 2
+Initial FAIL codes: ['ADC_KICKBACK_SETTLING_FAIL']
+Initial AC  : {'gain_100hz_db': 19.9981, 'gain_100hz_linear': 9.9978, 'target_gain': 10.0, 'gain_error_pct': -0.0219, 'gain_500khz_db': -34.203, 'atten_500khz_db': 54.2011, 'passband_peaking_db': 0.0, 'peak_freq_hz': 100.0}
+Initial TRAN: {'v_ideal_v': 2.5, 'v_csh_end_v': 2.475973, 'lsb_mv': 0.8057, 'settling_error_signed_mv': -24.0275, 'settling_error_mv': 24.0275, 'settling_error_lsb': 29.823, 'kickback_droop_mv': 2065.242, 'kickback_droop_lsb': 2563.4, 'acq_window_start_us': 100.0, 'acq_window_end_us': 101.0}
+Final   AC  : {'gain_100hz_db': 19.9981, 'gain_100hz_linear': 9.9978, 'target_gain': 10.0, 'gain_error_pct': -0.0219, 'gain_500khz_db': -33.5352, 'atten_500khz_db': 53.5333, 'passband_peaking_db': 0.0, 'peak_freq_hz': 100.0}
+Final   TRAN: {'v_ideal_v': 2.5, 'v_csh_end_v': 2.499963, 'lsb_mv': 0.8057, 'settling_error_signed_mv': -0.037, 'settling_error_mv': 0.037, 'settling_error_lsb': 0.046, 'kickback_droop_mv': 35.335, 'kickback_droop_lsb': 43.86, 'acq_window_start_us': 100.0, 'acq_window_end_us': 101.0}
+Guardrail   : {'guardrail_verified': True, 'rollback_triggered': True, 'restored_byte_for_byte': True, 'violations': ["[project_sync.json] Component 'U1' has missing or invalid Footprint: ''"]}
+Plots       : evidence/case2/transient_comparison.png, evidence/case2/ac_bode_comparison.png

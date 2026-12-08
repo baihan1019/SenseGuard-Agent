@@ -1,0 +1,13 @@
+# 1. 严禁提交任何大模型 API Key
+.env
+*.key
+
+# 2. 忽略 guardrail 自动生成的本地防删库备份与仿真原始大文件
+.backup/
+*.raw
+__pycache__/
+*.pyc
+
+# 3. 强制保留 evidence/ 目录下的波形图与审计日志（供官方 AI 核验）
+!evidence/
+!evidence/**

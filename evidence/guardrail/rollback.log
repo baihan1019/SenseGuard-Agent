@@ -1,0 +1,25 @@
+[PASS] Guardrail caught R_ISO wiped LCSC in .esch2 and restored {'designator': 'R_ISO', 'footprint': 'R0603', 'lcsc': 'C22775', 'source_id': 'e1a2b3c4d5e60002'}:
+GUARDRAIL VIOLATION: 1 integrity error(s) detected; automatically rolled back 1 file(s) from C:\Users\14202\AppData\Local\Temp\sg_guardrail_test_jw8frpi9\.backup\20261208_230109_674818.
+  - [page1.esch2] Component 'R_ISO' has missing or invalid LCSC ID: ''
+[PASS] Guardrail caught U1 empty Footprint and rolled back byte-for-byte:
+GUARDRAIL VIOLATION: 1 integrity error(s) detected; automatically rolled back 1 file(s) from C:\Users\14202\AppData\Local\Temp\sg_guardrail_test_bw459e2g\.backup\20261208_230109_686952.
+  - [afe_schematic.json] Component 'U1' has missing or invalid Footprint: ''
+[PASS] CSV BOM validator rejected bad rows: ["[bad_bom.csv] Component 'C_FILT' has missing or invalid Footprint: ''", "[bad_bom.csv] Component 'R_ISO' has missing or invalid LCSC ID: 'INVALID_ID'"]
+[PASS] Valid update preserved all footprints/LCSC; backup=C:\Users\14202\AppData\Local\Temp\sg_guardrail_test_2r_jf8uw\.backup\20261208_230109_699624
+test_ai_clears_lcsc_triggers_rollback_esch2 (scripts.test_guardrail.GuardrailTestSuite.test_ai_clears_lcsc_triggers_rollback_esch2) ... 2026-12-08 23:01:09,679 [INFO] senseguard.guardrail: Guardrail backup created at C:\Users\14202\AppData\Local\Temp\sg_guardrail_test_jw8frpi9\.backup\20261208_230109_674818 (1 file(s) snapshotted)
+2026-12-08 23:01:09,683 [ERROR] senseguard.guardrail: GUARDRAIL VIOLATION: 1 integrity error(s) detected; automatically rolled back 1 file(s) from C:\Users\14202\AppData\Local\Temp\sg_guardrail_test_jw8frpi9\.backup\20261208_230109_674818.
+  - [page1.esch2] Component 'R_ISO' has missing or invalid LCSC ID: ''
+ok
+test_ai_deletes_footprint_triggers_rollback_json (scripts.test_guardrail.GuardrailTestSuite.test_ai_deletes_footprint_triggers_rollback_json) ... 2026-12-08 23:01:09,692 [INFO] senseguard.guardrail: Guardrail backup created at C:\Users\14202\AppData\Local\Temp\sg_guardrail_test_bw459e2g\.backup\20261208_230109_686952 (1 file(s) snapshotted)
+2026-12-08 23:01:09,695 [ERROR] senseguard.guardrail: GUARDRAIL VIOLATION: 1 integrity error(s) detected; automatically rolled back 1 file(s) from C:\Users\14202\AppData\Local\Temp\sg_guardrail_test_bw459e2g\.backup\20261208_230109_686952.
+  - [afe_schematic.json] Component 'U1' has missing or invalid Footprint: ''
+ok
+test_csv_bom_missing_footprint_or_lcsc_rejected (scripts.test_guardrail.GuardrailTestSuite.test_csv_bom_missing_footprint_or_lcsc_rejected) ... ok
+test_valid_update_preserves_attributes_and_creates_backup (scripts.test_guardrail.GuardrailTestSuite.test_valid_update_preserves_attributes_and_creates_backup) ... 2026-12-08 23:01:09,703 [INFO] senseguard.guardrail: Guardrail backup created at C:\Users\14202\AppData\Local\Temp\sg_guardrail_test_2r_jf8uw\.backup\20261208_230109_699624 (1 file(s) snapshotted)
+2026-12-08 23:01:09,705 [INFO] senseguard.guardrail: Guardrail validation PASSED: {'afe_schematic.json': 3}
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.037s
+
+OK

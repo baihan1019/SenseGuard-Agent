@@ -1,0 +1,11 @@
+SenseGuard-Agent 10-Model Benchmark | Total=10 | SchemaValid=10 | SpicePASS=10 | Live=0 | OfflineSimVerified=10
+  - DeepSeek (deepseek-chat) [offline_sim_verified]: schema=True | 100R (C22775) + 1nF C0G (C1588) | settling=0.046 LSB | atten500k=53.5333 dB | PASS=True
+  - 阿里云通义千问 (Qwen) (qwen-plus) [offline_sim_verified]: schema=True | 100R (C22775) + 1nF C0G (C1588) | settling=0.046 LSB | atten500k=53.5333 dB | PASS=True
+  - 智谱 GLM (glm-4-plus) [offline_sim_verified]: schema=True | 220R (C22962) + 1nF C0G (C1588) | settling=0.37 LSB | atten500k=55.3274 dB | PASS=True
+  - 月之暗面 Kimi (moonshot-v1-8k) [offline_sim_verified]: schema=True | 100R (C22775) + 1nF C0G (C1588) | settling=0.046 LSB | atten500k=53.5333 dB | PASS=True
+  - 字节豆包 (Doubao) (doubao-pro-32k) [offline_sim_verified]: schema=True | 100R (C22775) + 1nF C0G (C1588) | settling=0.046 LSB | atten500k=53.5333 dB | PASS=True
+  - MiniMax (MiniMax-Text-01) [offline_sim_verified]: schema=True | 220R (C22962) + 1nF C0G (C1588) | settling=0.37 LSB | atten500k=55.3274 dB | PASS=True
+  - 百度文心 (ERNIE) (ernie-4.0-8k) [offline_sim_verified]: schema=True | 100R (C22775) + 1nF C0G (C1588) | settling=0.046 LSB | atten500k=53.5333 dB | PASS=True
+  - 腾讯混元 (Hunyuan) (hunyuan-turbo) [offline_sim_verified]: schema=True | 100R (C22775) + 1nF C0G (C1588) | settling=0.046 LSB | atten500k=53.5333 dB | PASS=True
+  - 科大讯飞星火 (Spark) (4.0Ultra) [offline_sim_verified]: schema=True | 100R (C22775) + 1nF C0G (C1588) | settling=0.046 LSB | atten500k=53.5333 dB | PASS=True
+  - 本地 Ollama (Llama/Qwen) (qwen2.5:7b) [offline_sim_verified]: schema=True | 100R (C22775) + 1nF C0G (C1588) | settling=0.046 LSB | atten500k=53.5333 dB | PASS=True

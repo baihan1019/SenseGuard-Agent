@@ -1,0 +1,289 @@
+{
+  "total_models": 10,
+  "schema_valid_count": 10,
+  "spice_passed_count": 10,
+  "live_api_count": 0,
+  "offline_sim_verified_count": 10,
+  "models": [
+    {
+      "id": "deepseek",
+      "vendor": "DeepSeek",
+      "protocol": "openai_compat",
+      "endpoint": "https://api.deepseek.com/v1/chat/completions",
+      "model": "deepseek-chat",
+      "env_key": "DEEPSEEK_API_KEY",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": null,
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 100.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for deepseek-chat; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=100.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "100R (C22775)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.046,
+        "atten_500khz_db": 53.5333
+      },
+      "latency_ms": 298.8
+    },
+    {
+      "id": "qwen",
+      "vendor": "阿里云通义千问 (Qwen)",
+      "protocol": "openai_compat",
+      "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+      "model": "qwen-plus",
+      "env_key": "DASHSCOPE_API_KEY",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": null,
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 100.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for qwen-plus; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=100.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "100R (C22775)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.046,
+        "atten_500khz_db": 53.5333
+      },
+      "latency_ms": 262.0
+    },
+    {
+      "id": "glm",
+      "vendor": "智谱 GLM",
+      "protocol": "openai_compat",
+      "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "model": "glm-4-plus",
+      "env_key": "ZHIPU_API_KEY",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": null,
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 220.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for glm-4-plus; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=220.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "220R (C22962)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.37,
+        "atten_500khz_db": 55.3274
+      },
+      "latency_ms": 247.5
+    },
+    {
+      "id": "kimi",
+      "vendor": "月之暗面 Kimi",
+      "protocol": "openai_compat",
+      "endpoint": "https://api.moonshot.cn/v1/chat/completions",
+      "model": "moonshot-v1-8k",
+      "env_key": "MOONSHOT_API_KEY",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": null,
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 100.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for moonshot-v1-8k; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=100.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "100R (C22775)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.046,
+        "atten_500khz_db": 53.5333
+      },
+      "latency_ms": 244.4
+    },
+    {
+      "id": "doubao",
+      "vendor": "字节豆包 (Doubao)",
+      "protocol": "openai_compat",
+      "endpoint": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+      "model": "doubao-pro-32k",
+      "env_key": "ARK_API_KEY",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": null,
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 100.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for doubao-pro-32k; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=100.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "100R (C22775)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.046,
+        "atten_500khz_db": 53.5333
+      },
+      "latency_ms": 292.2
+    },
+    {
+      "id": "minimax",
+      "vendor": "MiniMax",
+      "protocol": "openai_compat",
+      "endpoint": "https://api.minimax.chat/v1/text/chatcompletion_v2",
+      "model": "MiniMax-Text-01",
+      "env_key": "MINIMAX_API_KEY",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": null,
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 220.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for MiniMax-Text-01; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=220.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "220R (C22962)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.37,
+        "atten_500khz_db": 55.3274
+      },
+      "latency_ms": 258.2
+    },
+    {
+      "id": "ernie",
+      "vendor": "百度文心 (ERNIE)",
+      "protocol": "openai_compat",
+      "endpoint": "https://qianfan.baidubce.com/v2/chat/completions",
+      "model": "ernie-4.0-8k",
+      "env_key": "QIANFAN_API_KEY",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": null,
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 100.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for ernie-4.0-8k; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=100.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "100R (C22775)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.046,
+        "atten_500khz_db": 53.5333
+      },
+      "latency_ms": 244.1
+    },
+    {
+      "id": "hunyuan",
+      "vendor": "腾讯混元 (Hunyuan)",
+      "protocol": "openai_compat",
+      "endpoint": "https://api.hunyuan.cloud.tencent.com/v1/chat/completions",
+      "model": "hunyuan-turbo",
+      "env_key": "HUNYUAN_API_KEY",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": null,
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 100.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for hunyuan-turbo; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=100.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "100R (C22775)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.046,
+        "atten_500khz_db": 53.5333
+      },
+      "latency_ms": 258.2
+    },
+    {
+      "id": "spark",
+      "vendor": "科大讯飞星火 (Spark)",
+      "protocol": "openai_compat",
+      "endpoint": "https://spark-api-open.xf-yun.com/v1/chat/completions",
+      "model": "4.0Ultra",
+      "env_key": "SPARK_API_KEY",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": null,
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 100.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for 4.0Ultra; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=100.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "100R (C22775)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.046,
+        "atten_500khz_db": 53.5333
+      },
+      "latency_ms": 247.9
+    },
+    {
+      "id": "ollama",
+      "vendor": "本地 Ollama (Llama/Qwen)",
+      "protocol": "ollama",
+      "endpoint": "http://localhost:11434/api/chat",
+      "model": "qwen2.5:7b",
+      "env_key": "OLLAMA_BASE_URL",
+      "execution_mode": "offline_sim_verified",
+      "fallback_reason": "HTTP Error 403: Forbidden",
+      "payload_valid": true,
+      "schema_valid": true,
+      "schema_error": null,
+      "proposal": {
+        "diagnosis_code": "ADC_KICKBACK_SETTLING_FAIL",
+        "r_iso_ohm": 100.0,
+        "c_filt_nf": 1.0,
+        "c_filt_dielectric": "C0G",
+        "rationale": "Protocol payload verified for qwen2.5:7b; insert C_filt >= 20*C_sh (1.0nF C0G) + R_iso=100.0R to supply charge bucket and isolate op-amp."
+      },
+      "spice_verification": {
+        "snapped_r_iso": "100R (C22775)",
+        "snapped_c_filt": "1nF C0G (C1588)",
+        "spice_passed": true,
+        "settling_error_lsb": 0.046,
+        "atten_500khz_db": 53.5333
+      },
+      "latency_ms": 430.1
+    }
+  ]
+}

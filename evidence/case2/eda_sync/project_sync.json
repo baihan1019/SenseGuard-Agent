@@ -1,0 +1,124 @@
+{
+  "project": "case2_adc_kickback",
+  "healed": true,
+  "eda_cli_probe": {
+    "installed": true,
+    "executable": "D:/Program Files/lceda-pro/lceda-pro.EXE",
+    "connected": false,
+    "mode": null,
+    "endpoint": null
+  },
+  "sync_mode": "offline_netlist_json_adapter",
+  "cli_command_pipeline": [
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" doctor",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" mode query",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" open --path \"C:/Users/14202/Documents/LCEDA-Pro/projects/case2_adc_kickback/case2_adc_kickback.eprj3\" --headless true",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" invoke --session <SESSION_ID> --code-file \"C:/Users/14202/.gemini/antigravity/scratch/senseguard-agent/evidence/case2/eda_sync/lceda_invoke_patch.js\"",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" format validate --file \"C:/Users/14202/.gemini/antigravity/scratch/senseguard-agent/evidence/case2/eda_sync/schematic_sync.esch2\"",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" session close --session <SESSION_ID> --destroy"
+  ],
+  "ac_metrics": {
+    "gain_100hz_db": 19.9981,
+    "gain_100hz_linear": 9.9978,
+    "target_gain": 10.0,
+    "gain_error_pct": -0.0219,
+    "gain_500khz_db": -33.5352,
+    "atten_500khz_db": 53.5333,
+    "passband_peaking_db": 0.0,
+    "peak_freq_hz": 100.0
+  },
+  "tran_metrics": {
+    "v_ideal_v": 2.5,
+    "v_csh_end_v": 2.499963,
+    "lsb_mv": 0.8057,
+    "settling_error_signed_mv": -0.037,
+    "settling_error_mv": 0.037,
+    "settling_error_lsb": 0.046,
+    "kickback_droop_mv": 35.335,
+    "kickback_droop_lsb": 43.86,
+    "acq_window_start_us": 100.0,
+    "acq_window_end_us": 101.0
+  },
+  "components": [
+    {
+      "designator": "U1",
+      "comment": "MCP6001T-I/OT",
+      "value": "MCP6001T-I/OT",
+      "footprint": "SOT-23-5",
+      "lcsc": "C116492",
+      "basic_library": true,
+      "spec": "GBW=1.0MHz, Rout=120R",
+      "quantity": 1
+    },
+    {
+      "designator": "R_AA",
+      "comment": "0603WAF1501T5E",
+      "value": "1.5k",
+      "footprint": "R0603",
+      "lcsc": "C22843",
+      "basic_library": true,
+      "spec": "E96 1%",
+      "quantity": 1
+    },
+    {
+      "designator": "C_AA",
+      "comment": "CL10C103JB8NNNC",
+      "value": "10nF C0G",
+      "footprint": "C0603",
+      "lcsc": "C57112",
+      "basic_library": true,
+      "spec": "C0G/NP0 50V",
+      "quantity": 1
+    },
+    {
+      "designator": "RG",
+      "comment": "0603WAF2001T5E",
+      "value": "2k",
+      "footprint": "R0603",
+      "lcsc": "C22975",
+      "basic_library": true,
+      "spec": "E96 1%",
+      "quantity": 1
+    },
+    {
+      "designator": "RF",
+      "comment": "0603WAF1802T5E",
+      "value": "18k",
+      "footprint": "R0603",
+      "lcsc": "C25809",
+      "basic_library": true,
+      "spec": "E96 1%",
+      "quantity": 1
+    },
+    {
+      "designator": "C_FB",
+      "comment": "CL10C102JB8NNNC",
+      "value": "1nF C0G",
+      "footprint": "C0603",
+      "lcsc": "C1588",
+      "basic_library": true,
+      "spec": "C0G/NP0 50V",
+      "quantity": 1
+    },
+    {
+      "designator": "R_ISO",
+      "comment": "0603WAF1000T5E",
+      "value": "100R",
+      "footprint": "R0603",
+      "lcsc": "C22775",
+      "basic_library": true,
+      "spec": "E96 1% Charge-Bucket Isolation",
+      "quantity": 1
+    },
+    {
+      "designator": "C_FILT",
+      "comment": "CL10C102JB8NNNC",
+      "value": "1nF C0G",
+      "footprint": "C0603",
+      "lcsc": "C1588",
+      "basic_library": true,
+      "spec": "C0G/NP0 50V Charge-Bucket",
+      "quantity": 1
+    }
+  ]
+}

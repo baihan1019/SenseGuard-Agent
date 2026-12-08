@@ -1,0 +1,3 @@
+﻿Designator,Comment,Value,Footprint,LCSC,Basic Library,Spec,Quantity
+U1,TP5551-TR,TP5551-TR,SOT-23-5,C194366,Yes,"GBW=4.0MHz, Rout=120R",1
+R_ISO,0603WAF2200T5E,220R,R0603,C22962,Yes,E96 1% Charge-Bucket Isolation,1

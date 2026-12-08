@@ -1,0 +1,58 @@
+{
+  "project": "case3_capacitive_stability",
+  "healed": true,
+  "eda_cli_probe": {
+    "installed": true,
+    "executable": "D:/Program Files/lceda-pro/lceda-pro.EXE",
+    "connected": false,
+    "mode": null,
+    "endpoint": null
+  },
+  "sync_mode": "offline_netlist_json_adapter",
+  "cli_command_pipeline": [
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" doctor",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" mode query",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" open --path \"C:/Users/14202/Documents/LCEDA-Pro/projects/case3_capacitive_stability/case3_capacitive_stability.eprj3\" --headless true",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" invoke --session <SESSION_ID> --code-file \"C:/Users/14202/.gemini/antigravity/scratch/senseguard-agent/evidence/case3/eda_sync/lceda_invoke_patch.js\"",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" format validate --file \"C:/Users/14202/.gemini/antigravity/scratch/senseguard-agent/evidence/case3/eda_sync/schematic_sync.esch2\"",
+    "\"D:/Program Files/lceda-pro/lceda-pro.EXE\" session close --session <SESSION_ID> --destroy"
+  ],
+  "ac_metrics": {
+    "gain_100hz_db": -0.0001,
+    "gain_100hz_linear": 1.0,
+    "target_gain": 1.0,
+    "gain_error_pct": -0.001,
+    "gain_500khz_db": -0.2709,
+    "atten_500khz_db": 0.2708,
+    "passband_peaking_db": 0.0,
+    "peak_freq_hz": 100.0
+  },
+  "tran_metrics": {
+    "v_step_final_v": 1.99998,
+    "v_step_peak_v": 2.000018,
+    "overshoot_pct": 0.004,
+    "ringing_cycles": 0.0
+  },
+  "components": [
+    {
+      "designator": "U1",
+      "comment": "TP5551-TR",
+      "value": "TP5551-TR",
+      "footprint": "SOT-23-5",
+      "lcsc": "C194366",
+      "basic_library": true,
+      "spec": "GBW=4.0MHz, Rout=120R",
+      "quantity": 1
+    },
+    {
+      "designator": "R_ISO",
+      "comment": "0603WAF2200T5E",
+      "value": "220R",
+      "footprint": "R0603",
+      "lcsc": "C22962",
+      "basic_library": true,
+      "spec": "E96 1% Charge-Bucket Isolation",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "case_id": "case1",
+  "title": "微弱传感器 10 倍信号调理与 500kHz 开关噪声抑制",
+  "description": "初始方案误用粗糙阻值比 (Rg=1k/Rf=8.2k, 增益 9.2 误差 -8%) 且缺失抗混叠滤波器与 ADC 隔离网络。Agent 自动重匹配 E96 精度电阻对并插入巴特沃斯二阶低通 + Riso/Cfilt。",
+  "case_name": "case1_sensor_afe",
+  "healed": true,
+  "iterations_run": 2,
+  "initial_metrics": {
+    "passed": false,
+    "failure_codes": [
+      "GAIN_ERROR_OUT_OF_SPEC",
+      "NOISE_ATTENUATION_INSUFFICIENT",
+      "ADC_KICKBACK_SETTLING_FAIL"
+    ],
+    "ac": {
+      "gain_100hz_db": 19.2749,
+      "gain_100hz_linear": 9.1991,
+      "target_gain": 10.0,
+      "gain_error_pct": -8.0086,
+      "gain_500khz_db": 5.9066,
+      "atten_500khz_db": 13.3683,
+      "passband_peaking_db": 0.0,
+      "peak_freq_hz": 100.0
+    },
+    "tran": {
+      "v_ideal_v": 2.0,
+      "v_csh_end_v": 1.841138,
+      "lsb_mv": 0.8057,
+      "settling_error_signed_mv": -158.8618,
+      "settling_error_mv": 158.8618,
+      "settling_error_lsb": 197.181,
+      "kickback_droop_mv": 1039.38,
+      "kickback_droop_lsb": 1290.09,
+      "acq_window_start_us": 100.0,
+      "acq_window_end_us": 101.0
+    }
+  },
+  "final_metrics": {
+    "passed": true,
+    "failure_codes": [],
+    "ac": {
+      "gain_100hz_db": 19.9981,
+      "gain_100hz_linear": 9.9978,
+      "target_gain": 10.0,
+      "gain_error_pct": -0.0219,
+      "gain_500khz_db": -33.547,
+      "atten_500khz_db": 53.5451,
+      "passband_peaking_db": 0.0,
+      "peak_freq_hz": 100.0
+    },
+    "tran": {
+      "v_ideal_v": 2.0,
+      "v_csh_end_v": 2.000032,
+      "lsb_mv": 0.8057,
+      "settling_error_signed_mv": 0.0319,
+      "settling_error_mv": 0.0319,
+      "settling_error_lsb": 0.04,
+      "kickback_droop_mv": 28.157,
+      "kickback_droop_lsb": 34.95,
+      "acq_window_start_us": 100.0,
+      "acq_window_end_us": 101.0
+    }
+  },
+  "final_topology": {
+    "opamp_part": "LMV358IDR",
+    "rg_ohm": 2000.0,
+    "rf_ohm": 18000.0,
+    "c_fb_f": 1e-09,
+    "r_in_aa_ohm": 1500.0,
+    "c_in_aa_f": 1e-08,
+    "r_iso_ohm": 100.0,
+    "c_filt_f": 1e-09,
+    "c_load_f": null
+  },
+  "iteration_history": [
+    {
+      "iteration": 1,
+      "action": "Round 1: Baseline unhealed SPICE verification",
+      "r_iso_ohm": 0.01,
+      "c_filt_f": null,
+      "rg_ohm": 1000.0,
+      "rf_ohm": 8200.0,
+      "c_fb_f": null,
+      "r_in_aa_ohm": null,
+      "c_in_aa_f": null,
+      "passed": false,
+      "failure_codes": [
+        "GAIN_ERROR_OUT_OF_SPEC",
+        "NOISE_ATTENUATION_INSUFFICIENT",
+        "ADC_KICKBACK_SETTLING_FAIL"
+      ],
+      "ac_metrics": {
+        "gain_100hz_db": 19.2749,
+        "gain_100hz_linear": 9.1991,
+        "target_gain": 10.0,
+        "gain_error_pct": -8.0086,
+        "gain_500khz_db": 5.9066,
+        "atten_500khz_db": 13.3683,
+        "passband_peaking_db": 0.0,
+        "peak_freq_hz": 100.0
+      },
+      "tran_metrics": {
+        "v_ideal_v": 2.0,
+        "v_csh_end_v": 1.841138,
+        "lsb_mv": 0.8057,
+        "settling_error_signed_mv": -158.8618,
+        "settling_error_mv": 158.8618,
+        "settling_error_lsb": 197.181,
+        "kickback_droop_mv": 1039.38,
+        "kickback_droop_lsb": 1290.09,
+        "acq_window_start_us": 100.0,
+        "acq_window_end_us": 101.0
+      }
+    },
+    {
+      "iteration": 2,
+      "action": "Retune gain to E96 Rg=2k(C22975), Rf=18k(C25809) [G=10.0000] | Insert input anti-aliasing LPF R_AA=1.5k(C22843), C_AA=10nF C0G(C57112) + C_FB=1nF C0G(C1588) | Insert/tune charge-bucket R_ISO=100R(C22775) + C_FILT=1nF C0G(C1588) [>=20*C_sh=300pF]",
+      "r_iso_ohm": 100.0,
+      "c_filt_f": 1e-09,
+      "rg_ohm": 2000.0,
+      "rf_ohm": 18000.0,
+      "c_fb_f": 1e-09,
+      "r_in_aa_ohm": 1500.0,
+      "c_in_aa_f": 1e-08,
+      "passed": true,
+      "failure_codes": [],
+      "ac_metrics": {
+        "gain_100hz_db": 19.9981,
+        "gain_100hz_linear": 9.9978,
+        "target_gain": 10.0,
+        "gain_error_pct": -0.0219,
+        "gain_500khz_db": -33.547,
+        "atten_500khz_db": 53.5451,
+        "passband_peaking_db": 0.0,
+        "peak_freq_hz": 100.0
+      },
+      "tran_metrics": {
+        "v_ideal_v": 2.0,
+        "v_csh_end_v": 2.000032,
+        "lsb_mv": 0.8057,
+        "settling_error_signed_mv": 0.0319,
+        "settling_error_mv": 0.0319,
+        "settling_error_lsb": 0.04,
+        "kickback_droop_mv": 28.157,
+        "kickback_droop_lsb": 34.95,
+        "acq_window_start_us": 100.0,
+        "acq_window_end_us": 101.0
+      }
+    }
+  ],
+  "final_bom": [
+    {
+      "designator": "U1",
+      "comment": "LMV358IDR",
+      "value": "LMV358IDR",
+      "footprint": "SOIC-8",
+      "lcsc": "C7972",
+      "basic_library": true,
+      "spec": "GBW=1.0MHz, Rout=120R",
+      "quantity": 1
+    },
+    {
+      "designator": "R_AA",
+      "comment": "0603WAF1501T5E",
+      "value": "1.5k",
+      "footprint": "R0603",
+      "lcsc": "C22843",
+      "basic_library": true,
+      "spec": "E96 1%",
+      "quantity": 1
+    },
+    {
+      "designator": "C_AA",
+      "comment": "CL10C103JB8NNNC",
+      "value": "10nF C0G",
+      "footprint": "C0603",
+      "lcsc": "C57112",
+      "basic_library": true,
+      "spec": "C0G/NP0 50V",
+      "quantity": 1
+    },
+    {
+      "designator": "RG",
+      "comment": "0603WAF2001T5E",
+      "value": "2k",
+      "footprint": "R0603",
+      "lcsc": "C22975",
+      "basic_library": true,
+      "spec": "E96 1%",
+      "quantity": 1
+    },
+    {
+      "designator": "RF",
+      "comment": "0603WAF1802T5E",
+      "value": "18k",
+      "footprint": "R0603",
+      "lcsc": "C25809",
+      "basic_library": true,
+      "spec": "E96 1%",
+      "quantity": 1
+    },
+    {
+      "designator": "C_FB",
+      "comment": "CL10C102JB8NNNC",
+      "value": "1nF C0G",
+      "footprint": "C0603",
+      "lcsc": "C1588",
+      "basic_library": true,
+      "spec": "C0G/NP0 50V",
+      "quantity": 1
+    },
+    {
+      "designator": "R_ISO",
+      "comment": "0603WAF1000T5E",
+      "value": "100R",
+      "footprint": "R0603",
+      "lcsc": "C22775",
+      "basic_library": true,
+      "spec": "E96 1% Charge-Bucket Isolation",
+      "quantity": 1
+    },
+    {
+      "designator": "C_FILT",
+      "comment": "CL10C102JB8NNNC",
+      "value": "1nF C0G",
+      "footprint": "C0603",
+      "lcsc": "C1588",
+      "basic_library": true,
+      "spec": "C0G/NP0 50V Charge-Bucket",
+      "quantity": 1
+    }
+  ],
+  "eda_sync": {
+    "sync_mode": "offline_netlist_json_adapter",
+    "cli_installed": true,
+    "cli_connected": false,
+    "backup_dir": ".backup\\20261208_230620_617812",
+    "validated_components": {
+      "project_sync.json": 8,
+      "schematic_sync.esch2": 8,
+      "verified_bom.csv": 8
+    }
+  },
+  "guardrail_destructive_test": {
+    "guardrail_verified": true,
+    "rollback_triggered": true,
+    "restored_byte_for_byte": true,
+    "violations": [
+      "[project_sync.json] Component 'U1' has missing or invalid Footprint: ''"
+    ]
+  },
+  "artifacts": {
+    "transient_comparison_png": "evidence/case1/transient_comparison.png",
+    "ac_bode_comparison_png": "evidence/case1/ac_bode_comparison.png",
+    "verified_bom_csv": "evidence/case1/eda_sync/verified_bom.csv"
+  }
+}

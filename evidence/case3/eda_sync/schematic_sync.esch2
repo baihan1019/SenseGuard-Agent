@@ -1,0 +1,13 @@
+{"type": "DOCHEAD", "version": "3.0", "docType": "SCH", "title": "case3_capacitive_stability"}
+{"type": "COMPONENT", "id": "sgcomp0000000001", "x": 100, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "TP5551-TR", "FootprintName": "SOT-23-5", "SymbolName": "U1", "LCSC": "C194366"}}
+{"type": "ATTR", "id": "sgattr0001000001", "parentId": "sgcomp0000000001", "key": "Designator", "value": "U1", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0001000002", "parentId": "sgcomp0000000001", "key": "Value", "value": "TP5551-TR", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0001000003", "parentId": "sgcomp0000000001", "key": "Footprint", "value": "SOT-23-5", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0001000004", "parentId": "sgcomp0000000001", "key": "LCSC", "value": "C194366", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0001000005", "parentId": "sgcomp0000000001", "key": "Supplier Part", "value": "C194366", "zIndex": 2}
+{"type": "COMPONENT", "id": "sgcomp0000000002", "x": 260, "y": 200, "rotation": 0, "isMirror": false, "zIndex": 1, "partId": "-1", "attrs": {"DeviceName": "0603WAF2200T5E", "FootprintName": "R0603", "SymbolName": "R_ISO", "LCSC": "C22962"}}
+{"type": "ATTR", "id": "sgattr0002000001", "parentId": "sgcomp0000000002", "key": "Designator", "value": "R_ISO", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0002000002", "parentId": "sgcomp0000000002", "key": "Value", "value": "220R", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0002000003", "parentId": "sgcomp0000000002", "key": "Footprint", "value": "R0603", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0002000004", "parentId": "sgcomp0000000002", "key": "LCSC", "value": "C22962", "zIndex": 2}
+{"type": "ATTR", "id": "sgattr0002000005", "parentId": "sgcomp0000000002", "key": "Supplier Part", "value": "C22962", "zIndex": 2}

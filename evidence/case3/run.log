@@ -1,0 +1,9 @@
+=== case3: 长排线 470pF 重容性负载自激振荡抑制与封装防删库护栏校验 ===
+Healed: True | Iterations: 2
+Initial FAIL codes: ['PASSBAND_PEAKING_EXCEEDED', 'OPAMP_CAPACITIVE_RINGING']
+Initial AC  : {'gain_100hz_db': -0.0001, 'gain_100hz_linear': 1.0, 'target_gain': 1.0, 'gain_error_pct': -0.001, 'gain_500khz_db': 0.1878, 'atten_500khz_db': -0.1879, 'passband_peaking_db': 6.3864, 'peak_freq_hz': 2928644.56}
+Initial TRAN: {'v_step_final_v': 1.99998, 'v_step_peak_v': 2.056525, 'overshoot_pct': 5.654, 'ringing_cycles': 1.0}
+Final   AC  : {'gain_100hz_db': -0.0001, 'gain_100hz_linear': 1.0, 'target_gain': 1.0, 'gain_error_pct': -0.001, 'gain_500khz_db': -0.2709, 'atten_500khz_db': 0.2708, 'passband_peaking_db': 0.0, 'peak_freq_hz': 100.0}
+Final   TRAN: {'v_step_final_v': 1.99998, 'v_step_peak_v': 2.000018, 'overshoot_pct': 0.004, 'ringing_cycles': 0.0}
+Guardrail   : {'guardrail_verified': True, 'rollback_triggered': True, 'restored_byte_for_byte': True, 'violations': ["[project_sync.json] Component 'U1' has missing or invalid Footprint: ''"]}
+Plots       : evidence/case3/transient_comparison.png, evidence/case3/ac_bode_comparison.png

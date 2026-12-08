@@ -1,0 +1,9 @@
+ngspice detected: {'available': True, 'executable': 'D:\\ngspice-45.2_64\\Spice64\\bin\\ngspice_con.EXE', 'version': '** ngspice-45.2 : Circuit level simulation program'}
+--- Baseline 1: Unisolated Direct ADC Drive ---
+PASSED: False | FAIL_CODES: ['ADC_KICKBACK_SETTLING_FAIL']
+AC  : {'gain_100hz_db': 19.9981, 'gain_100hz_linear': 9.9978, 'target_gain': 10.0, 'gain_error_pct': -0.0219, 'gain_500khz_db': -34.2022, 'atten_500khz_db': 54.2003, 'passband_peaking_db': 0.0, 'peak_freq_hz': 100.0}
+TRAN: {'v_ideal_v': 2.5, 'v_csh_end_v': 2.494715, 'lsb_mv': 0.8057, 'settling_error_signed_mv': -5.2854, 'settling_error_mv': 5.2854, 'settling_error_lsb': 6.56, 'kickback_droop_mv': 1323.633, 'kickback_droop_lsb': 1642.91, 'acq_window_start_us': 100.0, 'acq_window_end_us': 101.0}
+--- Baseline 2: Isolated Charge-Bucket (R_iso=100 ohm, C_filt=1 nF) ---
+PASSED: True | FAIL_CODES: []
+AC  : {'gain_100hz_db': 19.9981, 'gain_100hz_linear': 9.9978, 'target_gain': 10.0, 'gain_error_pct': -0.0219, 'gain_500khz_db': -33.5468, 'atten_500khz_db': 53.5449, 'passband_peaking_db': 0.0, 'peak_freq_hz': 100.0}
+TRAN: {'v_ideal_v': 2.5, 'v_csh_end_v': 2.500037, 'lsb_mv': 0.8057, 'settling_error_signed_mv': 0.037, 'settling_error_mv': 0.037, 'settling_error_lsb': 0.046, 'kickback_droop_mv': 35.201, 'kickback_droop_lsb': 43.69, 'acq_window_start_us': 100.0, 'acq_window_end_us': 101.0}

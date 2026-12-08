@@ -1,0 +1,87 @@
+{
+  "ngspice": {
+    "available": true,
+    "executable": "D:\\ngspice-45.2_64\\Spice64\\bin\\ngspice_con.EXE",
+    "version": "** ngspice-45.2 : Circuit level simulation program"
+  },
+  "unisolated": {
+    "circuit_name": "baseline_unisolated",
+    "passed": false,
+    "failure_codes": [
+      "ADC_KICKBACK_SETTLING_FAIL"
+    ],
+    "ac_metrics": {
+      "gain_100hz_db": 19.9981,
+      "gain_100hz_linear": 9.9978,
+      "target_gain": 10.0,
+      "gain_error_pct": -0.0219,
+      "gain_500khz_db": -34.2022,
+      "atten_500khz_db": 54.2003,
+      "passband_peaking_db": 0.0,
+      "peak_freq_hz": 100.0
+    },
+    "tran_metrics": {
+      "v_ideal_v": 2.5,
+      "v_csh_end_v": 2.494715,
+      "lsb_mv": 0.8057,
+      "settling_error_signed_mv": -5.2854,
+      "settling_error_mv": 5.2854,
+      "settling_error_lsb": 6.56,
+      "kickback_droop_mv": 1323.633,
+      "kickback_droop_lsb": 1642.91,
+      "acq_window_start_us": 100.0,
+      "acq_window_end_us": 101.0
+    },
+    "limits": {
+      "max_gain_error_pct": 1.0,
+      "min_atten_500khz_db": 40.0,
+      "check_atten_500khz": true,
+      "max_peaking_db": 0.5,
+      "max_settling_lsb": 0.5,
+      "max_overshoot_pct": 10.0,
+      "max_ringing_cycles": 1
+    },
+    "ngspice_version": "** ngspice-45.2 : Circuit level simulation program",
+    "ngspice_executable": "D:\\ngspice-45.2_64\\Spice64\\bin\\ngspice_con.EXE",
+    "netlist_path": "C:\\Users\\14202\\AppData\\Local\\Temp\\sg_sim_check_tn4l4jkf\\bad\\baseline_unisolated.cir"
+  },
+  "isolated": {
+    "circuit_name": "baseline_isolated_100R_1nF",
+    "passed": true,
+    "failure_codes": [],
+    "ac_metrics": {
+      "gain_100hz_db": 19.9981,
+      "gain_100hz_linear": 9.9978,
+      "target_gain": 10.0,
+      "gain_error_pct": -0.0219,
+      "gain_500khz_db": -33.5468,
+      "atten_500khz_db": 53.5449,
+      "passband_peaking_db": 0.0,
+      "peak_freq_hz": 100.0
+    },
+    "tran_metrics": {
+      "v_ideal_v": 2.5,
+      "v_csh_end_v": 2.500037,
+      "lsb_mv": 0.8057,
+      "settling_error_signed_mv": 0.037,
+      "settling_error_mv": 0.037,
+      "settling_error_lsb": 0.046,
+      "kickback_droop_mv": 35.201,
+      "kickback_droop_lsb": 43.69,
+      "acq_window_start_us": 100.0,
+      "acq_window_end_us": 101.0
+    },
+    "limits": {
+      "max_gain_error_pct": 1.0,
+      "min_atten_500khz_db": 40.0,
+      "check_atten_500khz": true,
+      "max_peaking_db": 0.5,
+      "max_settling_lsb": 0.5,
+      "max_overshoot_pct": 10.0,
+      "max_ringing_cycles": 1
+    },
+    "ngspice_version": "** ngspice-45.2 : Circuit level simulation program",
+    "ngspice_executable": "D:\\ngspice-45.2_64\\Spice64\\bin\\ngspice_con.EXE",
+    "netlist_path": "C:\\Users\\14202\\AppData\\Local\\Temp\\sg_sim_check_tn4l4jkf\\good\\baseline_isolated_100R_1nF.cir"
+  }
+}

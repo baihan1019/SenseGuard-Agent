@@ -1,0 +1,12 @@
+Case: demo_sar_adc_kickback | Healed: True | Total iterations: 2
+[Iter 1] passed=False codes=['ADC_KICKBACK_SETTLING_FAIL'] | R_iso=0.01R C_filt=NoneF | settling_lsb=29.823 | atten_500k=54.2011dB | action=Round 1: Baseline unhealed SPICE verification
+[Iter 2] passed=True codes=[] | R_iso=100.0R C_filt=1e-09F | settling_lsb=0.046 | atten_500k=53.5333dB | action=Insert/tune charge-bucket R_ISO=100R(C22775) + C_FILT=1nF C0G(C1588) [>=20*C_sh=300pF]
+Verified BOM:
+  - U1: MCP6001T-I/OT (MCP6001T-I/OT) | Footprint=SOT-23-5 | LCSC=C116492 | Basic=True
+  - R_AA: 1.5k (0603WAF1501T5E) | Footprint=R0603 | LCSC=C22843 | Basic=True
+  - C_AA: 10nF C0G (CL10C103JB8NNNC) | Footprint=C0603 | LCSC=C57112 | Basic=True
+  - RG: 2k (0603WAF2001T5E) | Footprint=R0603 | LCSC=C22975 | Basic=True
+  - RF: 18k (0603WAF1802T5E) | Footprint=R0603 | LCSC=C25809 | Basic=True
+  - C_FB: 1nF C0G (CL10C102JB8NNNC) | Footprint=C0603 | LCSC=C1588 | Basic=True
+  - R_ISO: 100R (0603WAF1000T5E) | Footprint=R0603 | LCSC=C22775 | Basic=True
+  - C_FILT: 1nF C0G (CL10C102JB8NNNC) | Footprint=C0603 | LCSC=C1588 | Basic=True

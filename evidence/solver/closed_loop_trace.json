@@ -1,0 +1,226 @@
+{
+  "case_name": "demo_sar_adc_kickback",
+  "healed": true,
+  "iterations_run": 2,
+  "initial_metrics": {
+    "passed": false,
+    "failure_codes": [
+      "ADC_KICKBACK_SETTLING_FAIL"
+    ],
+    "ac": {
+      "gain_100hz_db": 19.9981,
+      "gain_100hz_linear": 9.9978,
+      "target_gain": 10.0,
+      "gain_error_pct": -0.0219,
+      "gain_500khz_db": -34.203,
+      "atten_500khz_db": 54.2011,
+      "passband_peaking_db": 0.0,
+      "peak_freq_hz": 100.0
+    },
+    "tran": {
+      "v_ideal_v": 2.5,
+      "v_csh_end_v": 2.475973,
+      "lsb_mv": 0.8057,
+      "settling_error_signed_mv": -24.0275,
+      "settling_error_mv": 24.0275,
+      "settling_error_lsb": 29.823,
+      "kickback_droop_mv": 2065.242,
+      "kickback_droop_lsb": 2563.4,
+      "acq_window_start_us": 100.0,
+      "acq_window_end_us": 101.0
+    }
+  },
+  "final_metrics": {
+    "passed": true,
+    "failure_codes": [],
+    "ac": {
+      "gain_100hz_db": 19.9981,
+      "gain_100hz_linear": 9.9978,
+      "target_gain": 10.0,
+      "gain_error_pct": -0.0219,
+      "gain_500khz_db": -33.5352,
+      "atten_500khz_db": 53.5333,
+      "passband_peaking_db": 0.0,
+      "peak_freq_hz": 100.0
+    },
+    "tran": {
+      "v_ideal_v": 2.5,
+      "v_csh_end_v": 2.499963,
+      "lsb_mv": 0.8057,
+      "settling_error_signed_mv": -0.037,
+      "settling_error_mv": 0.037,
+      "settling_error_lsb": 0.046,
+      "kickback_droop_mv": 35.335,
+      "kickback_droop_lsb": 43.86,
+      "acq_window_start_us": 100.0,
+      "acq_window_end_us": 101.0
+    }
+  },
+  "final_topology": {
+    "opamp_part": "MCP6001T-I/OT",
+    "rg_ohm": 2000.0,
+    "rf_ohm": 18000.0,
+    "c_fb_f": 1e-09,
+    "r_in_aa_ohm": 1500.0,
+    "c_in_aa_f": 1e-08,
+    "r_iso_ohm": 100.0,
+    "c_filt_f": 1e-09,
+    "c_load_f": null
+  },
+  "iteration_history": [
+    {
+      "iteration": 1,
+      "action": "Round 1: Baseline unhealed SPICE verification",
+      "r_iso_ohm": 0.01,
+      "c_filt_f": null,
+      "rg_ohm": 2000.0,
+      "rf_ohm": 18000.0,
+      "c_fb_f": 1e-09,
+      "r_in_aa_ohm": 1500.0,
+      "c_in_aa_f": 1e-08,
+      "passed": false,
+      "failure_codes": [
+        "ADC_KICKBACK_SETTLING_FAIL"
+      ],
+      "ac_metrics": {
+        "gain_100hz_db": 19.9981,
+        "gain_100hz_linear": 9.9978,
+        "target_gain": 10.0,
+        "gain_error_pct": -0.0219,
+        "gain_500khz_db": -34.203,
+        "atten_500khz_db": 54.2011,
+        "passband_peaking_db": 0.0,
+        "peak_freq_hz": 100.0
+      },
+      "tran_metrics": {
+        "v_ideal_v": 2.5,
+        "v_csh_end_v": 2.475973,
+        "lsb_mv": 0.8057,
+        "settling_error_signed_mv": -24.0275,
+        "settling_error_mv": 24.0275,
+        "settling_error_lsb": 29.823,
+        "kickback_droop_mv": 2065.242,
+        "kickback_droop_lsb": 2563.4,
+        "acq_window_start_us": 100.0,
+        "acq_window_end_us": 101.0
+      }
+    },
+    {
+      "iteration": 2,
+      "action": "Insert/tune charge-bucket R_ISO=100R(C22775) + C_FILT=1nF C0G(C1588) [>=20*C_sh=300pF]",
+      "r_iso_ohm": 100.0,
+      "c_filt_f": 1e-09,
+      "rg_ohm": 2000.0,
+      "rf_ohm": 18000.0,
+      "c_fb_f": 1e-09,
+      "r_in_aa_ohm": 1500.0,
+      "c_in_aa_f": 1e-08,
+      "passed": true,
+      "failure_codes": [],
+      "ac_metrics": {
+        "gain_100hz_db": 19.9981,
+        "gain_100hz_linear": 9.9978,
+        "target_gain": 10.0,
+        "gain_error_pct": -0.0219,
+        "gain_500khz_db": -33.5352,
+        "atten_500khz_db": 53.5333,
+        "passband_peaking_db": 0.0,
+        "peak_freq_hz": 100.0
+      },
+      "tran_metrics": {
+        "v_ideal_v": 2.5,
+        "v_csh_end_v": 2.499963,
+        "lsb_mv": 0.8057,
+        "settling_error_signed_mv": -0.037,
+        "settling_error_mv": 0.037,
+        "settling_error_lsb": 0.046,
+        "kickback_droop_mv": 35.335,
+        "kickback_droop_lsb": 43.86,
+        "acq_window_start_us": 100.0,
+        "acq_window_end_us": 101.0
+      }
+    }
+  ],
+  "final_bom": [
+    {
+      "designator": "U1",
+      "comment": "MCP6001T-I/OT",
+      "value": "MCP6001T-I/OT",
+      "footprint": "SOT-23-5",
+      "lcsc": "C116492",
+      "basic_library": true,
+      "spec": "GBW=1.0MHz, Rout=120R",
+      "quantity": 1
+    },
+    {
+      "designator": "R_AA",
+      "comment": "0603WAF1501T5E",
+      "value": "1.5k",
+      "footprint": "R0603",
+      "lcsc": "C22843",
+      "basic_library": true,
+      "spec": "E96 1%",
+      "quantity": 1
+    },
+    {
+      "designator": "C_AA",
+      "comment": "CL10C103JB8NNNC",
+      "value": "10nF C0G",
+      "footprint": "C0603",
+      "lcsc": "C57112",
+      "basic_library": true,
+      "spec": "C0G/NP0 50V",
+      "quantity": 1
+    },
+    {
+      "designator": "RG",
+      "comment": "0603WAF2001T5E",
+      "value": "2k",
+      "footprint": "R0603",
+      "lcsc": "C22975",
+      "basic_library": true,
+      "spec": "E96 1%",
+      "quantity": 1
+    },
+    {
+      "designator": "RF",
+      "comment": "0603WAF1802T5E",
+      "value": "18k",
+      "footprint": "R0603",
+      "lcsc": "C25809",
+      "basic_library": true,
+      "spec": "E96 1%",
+      "quantity": 1
+    },
+    {
+      "designator": "C_FB",
+      "comment": "CL10C102JB8NNNC",
+      "value": "1nF C0G",
+      "footprint": "C0603",
+      "lcsc": "C1588",
+      "basic_library": true,
+      "spec": "C0G/NP0 50V",
+      "quantity": 1
+    },
+    {
+      "designator": "R_ISO",
+      "comment": "0603WAF1000T5E",
+      "value": "100R",
+      "footprint": "R0603",
+      "lcsc": "C22775",
+      "basic_library": true,
+      "spec": "E96 1% Charge-Bucket Isolation",
+      "quantity": 1
+    },
+    {
+      "designator": "C_FILT",
+      "comment": "CL10C102JB8NNNC",
+      "value": "1nF C0G",
+      "footprint": "C0603",
+      "lcsc": "C1588",
+      "basic_library": true,
+      "spec": "C0G/NP0 50V Charge-Bucket",
+      "quantity": 1
+    }
+  ]
+}

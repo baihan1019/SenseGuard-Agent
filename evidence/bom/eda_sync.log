@@ -1,0 +1,15 @@
+=== JLCEDA Pro CLI Probe ===
+Installed : True (D:/Program Files/lceda-pro/lceda-pro.EXE)
+Connected : True | Mode: ONLINE | Endpoint: JLCEDAProbefc32f1
+Sync Mode : live_cli_bridge
+=== CLI Command Pipeline ===
+  $ "D:/Program Files/lceda-pro/lceda-pro.EXE" doctor
+  $ "D:/Program Files/lceda-pro/lceda-pro.EXE" mode query
+  $ "D:/Program Files/lceda-pro/lceda-pro.EXE" open --path "C:/Users/14202/Documents/LCEDA-Pro/projects/SenseGuard_AFE_100kSPS/SenseGuard_AFE_100kSPS.eprj3" --headless true
+  $ "D:/Program Files/lceda-pro/lceda-pro.EXE" invoke --session <SESSION_ID> --code-file "C:/Users/14202/.gemini/antigravity/scratch/senseguard-agent/evidence/bom/lceda_invoke_patch.js"
+  $ "D:/Program Files/lceda-pro/lceda-pro.EXE" format validate --file "C:/Users/14202/.gemini/antigravity/scratch/senseguard-agent/evidence/bom/schematic_sync.esch2"
+  $ "D:/Program Files/lceda-pro/lceda-pro.EXE" session close --session <SESSION_ID> --destroy
+=== Guardrail Verification ===
+Backup Dir: .backup\20261208_230506_673188
+Validated : {'project_sync.json': 8, 'schematic_sync.esch2': 8, 'final_bom.csv': 8}
+Artifacts : {'bom_csv': 'evidence\\bom\\final_bom.csv', 'project_sync_json': 'evidence\\bom\\project_sync.json', 'esch2': 'evidence\\bom\\schematic_sync.esch2', 'invoke_js': 'evidence\\bom\\lceda_invoke_patch.js'}

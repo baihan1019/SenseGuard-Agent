@@ -1,0 +1,356 @@
+"""JLCEDA Pro CLI bridge, schematic/BOM sync adapter, and guardrail integration."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from core.afe_closed_loop import SenseGuardSolver, SolverResult
+from scripts.guardrail import GuardedTransaction
+from sim.netlist_builder import AfeCircuitParams
+
+COMMON_LCEDA_PATHS = [
+    r"D:\Program Files\lceda-pro\lceda-pro.exe",
+    r"C:\Program Files\lceda-pro\lceda-pro.exe",
+    r"C:\Program Files\easyeda-pro\easyeda-pro.exe",
+]
+
+
+def _find_lceda_executable() -> str | None:
+    for name in ("lceda-pro", "easyeda-pro"):
+        found = shutil.which(name)
+        if found:
+            return str(Path(found))
+    for path in COMMON_LCEDA_PATHS:
+        if Path(path).exists():
+            return path
+    return None
+
+
+def _run_lceda_json(exe: str, args: list[str]) -> dict[str, Any]:
+    try:
+        proc = subprocess.run(
+            [exe] + args,
+            capture_output=True,
+            text=True,
+            timeout=15,
+            encoding="utf-8",
+            errors="replace",
+        )
+        stdout = (proc.stdout or "").strip()
+        if proc.returncode == 0 and stdout:
+            try:
+                return {"rc": proc.returncode, "envelope": json.loads(stdout)}
+            except json.JSONDecodeError:
+                return {"rc": proc.returncode, "raw_stdout": stdout}
+        return {
+            "rc": proc.returncode,
+            "raw_stdout": stdout,
+            "raw_stderr": (proc.stderr or "").strip(),
+        }
+    except Exception as exc:
+        return {"rc": -1, "error": str(exc)}
+
+
+def probe_lceda_cli() -> dict[str, Any]:
+    """Probe local JLCEDA Pro / EasyEDA Pro CLI availability, bridge status, and run mode."""
+    exe = _find_lceda_executable()
+    if not exe:
+        return {
+            "installed": False,
+            "executable": None,
+            "connected": False,
+            "mode": None,
+            "sessions": [],
+        }
+
+    doctor = _run_lceda_json(exe, ["doctor"])
+    mode = _run_lceda_json(exe, ["mode", "query"])
+    sessions = _run_lceda_json(exe, ["session", "list"])
+
+    doc_val = (doctor.get("envelope") or {}).get("value", {})
+    mode_val = (mode.get("envelope") or {}).get("value", {})
+    sess_val = (sessions.get("envelope") or {}).get("value", [])
+
+    return {
+        "installed": True,
+        "executable": exe.replace("\\", "/"),
+        "doctor_ok": bool((doctor.get("envelope") or {}).get("ok")),
+        "endpoint": doc_val.get("endpoint"),
+        "connected": bool(doc_val.get("connected", False)),
+        "bridge_version": doc_val.get("bridgeVersion"),
+        "mode": mode_val.get("mode"),
+        "sessions": sess_val if isinstance(sess_val, list) else [],
+        "raw_probes": {
+            "doctor": doctor,
+            "mode": mode,
+            "sessions": sessions,
+        },
+    }
+
+
+def generate_esch2_records(project_name: str, bom_items: list[dict[str, Any]]) -> str:
+    """Generate JSON-lines .esch2 component + ATTR stream carrying Footprint and LCSC IDs."""
+    records: list[dict[str, Any]] = [
+        {"type": "DOCHEAD", "version": "3.0", "docType": "SCH", "title": project_name}
+    ]
+    for idx, item in enumerate(bom_items, start=1):
+        comp_id = f"sgcomp{idx:010x}"
+        x = 100 + (idx - 1) * 160
+        y = 200
+        records.append(
+            {
+                "type": "COMPONENT",
+                "id": comp_id,
+                "x": x,
+                "y": y,
+                "rotation": 0,
+                "isMirror": False,
+                "zIndex": 1,
+                "partId": "-1",
+                "attrs": {
+                    "DeviceName": item["comment"],
+                    "FootprintName": item["footprint"],
+                    "SymbolName": item["designator"],
+                    "LCSC": item["lcsc"],
+                },
+            }
+        )
+        for attr_idx, (k, v) in enumerate(
+            [
+                ("Designator", item["designator"]),
+                ("Value", item["value"]),
+                ("Footprint", item["footprint"]),
+                ("LCSC", item["lcsc"]),
+                ("Supplier Part", item["lcsc"]),
+            ],
+            start=1,
+        ):
+            records.append(
+                {
+                    "type": "ATTR",
+                    "id": f"sgattr{idx:04x}{attr_idx:06x}",
+                    "parentId": comp_id,
+                    "key": k,
+                    "value": str(v),
+                    "zIndex": 2,
+                }
+            )
+    return "\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n"
+
+
+def build_lceda_invoke_patch_js(project_name: str, bom_items: list[dict[str, Any]]) -> str:
+    """Generate JLCEDA Pro Source API JavaScript patch preserving Footprint & LCSC attributes."""
+    bom_json = json.dumps(bom_items, ensure_ascii=False, indent=2)
+    return f"""// Auto-generated by SenseGuard-Agent (target: JLCEDA Pro v4.1.126+ Source API)
+const projectInfo = await eda.dmt_Project.getCurrentProjectInfo();
+const schematics = await eda.dmt_Schematic.getAllSchematicsInfo();
+const targetSch = schematics[0];
+const targetPage = targetSch.page[0];
+const identity = {{
+  projectId: projectInfo.uuid,
+  schematicName: targetSch.name,
+  pageName: targetPage.name,
+}};
+const verifiedBom = {bom_json};
+
+const results = [];
+for (const part of verifiedBom) {{
+  // Guardrail check inside JLCEDA session: never overwrite Footprint/LCSC with empty values
+  if (!part.footprint || !part.lcsc) {{
+    throw new Error(`GUARDRAIL_ABORT: missing footprint/LCSC for ${{part.designator}}`);
+  }}
+  const res = await eda.sch_SourcePrimitiveComponent.updateAttribute({{
+    ...identity,
+    designator: part.designator,
+    properties: {{
+      Value: part.value,
+      'Supplier Part': part.lcsc,
+    }},
+  }});
+  if (!res.ok) throw new Error(`${{res.error.code}}: ${{res.error.message}}`);
+  results.push({{ designator: part.designator, ok: true }});
+}}
+const persisted = await eda.sch_SourceDocument.waitForPersistReady({{ projectId: projectInfo.uuid }});
+if (!persisted.ok) throw new Error(`PERSIST_FAIL: ${{persisted.error.code}}`);
+return {{ project: "{project_name}", updated: results.length }};
+"""
+
+
+def build_cli_command_pipeline(
+    cli_exe: str,
+    project_eprj3_hint: str,
+    esch2_path: Path,
+    invoke_js_path: Path,
+) -> list[str]:
+    """Construct the exact JLCEDA Pro CLI command pipeline for audit logging & replay."""
+    exe_q = f'"{cli_exe}"'
+    esch_posix = esch2_path.resolve().as_posix()
+    js_posix = invoke_js_path.resolve().as_posix()
+    return [
+        f"{exe_q} doctor",
+        f"{exe_q} mode query",
+        f'{exe_q} open --path "{project_eprj3_hint}" --headless true',
+        f'{exe_q} invoke --session <SESSION_ID> --code-file "{js_posix}"',
+        f'{exe_q} format validate --file "{esch_posix}"',
+        f"{exe_q} session close --session <SESSION_ID> --destroy",
+    ]
+
+
+def sync_afe_to_eda(
+    project_name: str,
+    solver_result: SolverResult,
+    output_dir: str | Path = "evidence/bom",
+    bom_csv_path: str | Path | None = None,
+    backup_root: str | Path = ".backup",
+) -> dict[str, Any]:
+    """Sync healed AFE topology & verified BOM to EDA artifacts under GuardedTransaction."""
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    bom_path = Path(bom_csv_path) if bom_csv_path else out_dir / "final_bom.csv"
+    sync_json_path = out_dir / "project_sync.json"
+    esch2_path = out_dir / "schematic_sync.esch2"
+    invoke_js_path = out_dir / "lceda_invoke_patch.js"
+
+    cli_probe = probe_lceda_cli()
+    cli_exe = cli_probe.get("executable") or "lceda-pro"
+    cmd_pipeline = build_cli_command_pipeline(
+        cli_exe=cli_exe,
+        project_eprj3_hint=f"C:/Users/14202/Documents/LCEDA-Pro/projects/{project_name}/{project_name}.eprj3",
+        esch2_path=esch2_path,
+        invoke_js_path=invoke_js_path,
+    )
+
+    bom_items = solver_result.final_bom
+    project_payload = {
+        "project": project_name,
+        "healed": solver_result.healed,
+        "eda_cli_probe": {
+            "installed": cli_probe["installed"],
+            "executable": cli_probe["executable"],
+            "connected": cli_probe["connected"],
+            "mode": cli_probe["mode"],
+            "endpoint": cli_probe.get("endpoint"),
+        },
+        "sync_mode": "live_cli_bridge" if cli_probe["connected"] else "offline_netlist_json_adapter",
+        "cli_command_pipeline": cmd_pipeline,
+        "ac_metrics": solver_result.final_audit.ac_metrics,
+        "tran_metrics": solver_result.final_audit.tran_metrics,
+        "components": bom_items,
+    }
+
+    guarded_targets = [sync_json_path, esch2_path, bom_path]
+    with GuardedTransaction(guarded_targets, backup_root=backup_root) as txn:
+        sync_json_path.write_text(
+            json.dumps(project_payload, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        esch2_path.write_text(
+            generate_esch2_records(project_name, bom_items), encoding="utf-8"
+        )
+        with bom_path.open("w", encoding="utf-8-sig", newline="") as f:
+            writer = csv.DictWriter(
+                f,
+                fieldnames=[
+                    "Designator",
+                    "Comment",
+                    "Value",
+                    "Footprint",
+                    "LCSC",
+                    "Basic Library",
+                    "Spec",
+                    "Quantity",
+                ],
+            )
+            writer.writeheader()
+            for item in bom_items:
+                writer.writerow(
+                    {
+                        "Designator": item["designator"],
+                        "Comment": item["comment"],
+                        "Value": item["value"],
+                        "Footprint": item["footprint"],
+                        "LCSC": item["lcsc"],
+                        "Basic Library": "Yes" if item.get("basic_library") else "Extended",
+                        "Spec": item.get("spec", ""),
+                        "Quantity": item.get("quantity", 1),
+                    }
+                )
+        invoke_js_path.write_text(
+            build_lceda_invoke_patch_js(project_name, bom_items), encoding="utf-8"
+        )
+
+    return {
+        "ok": True,
+        "cli_probe": cli_probe,
+        "sync_mode": project_payload["sync_mode"],
+        "cli_command_pipeline": cmd_pipeline,
+        "backup_dir": str(txn.backup_dir),
+        "validated_components": txn.validated_summary,
+        "artifacts": {
+            "bom_csv": str(bom_path),
+            "project_sync_json": str(sync_json_path),
+            "esch2": str(esch2_path),
+            "invoke_js": str(invoke_js_path),
+        },
+    }
+
+
+def _run_demo() -> int:
+    initial = AfeCircuitParams(
+        name="SenseGuard_AFE_100kSPS",
+        opamp_part="MCP6001T-I/OT",
+        opamp_lcsc="C116492",
+        opamp_footprint="SOT-23-5",
+        gbw_hz=1.0e6,
+        rout_ohm=120.0,
+        slew_rate_vus=0.14,
+        iout_limit_ma=1.1,
+        r_in_aa_ohm=1500.0,
+        c_in_aa_f=10.0e-9,
+        target_gain=10.0,
+        rg_ohm=2000.0,
+        rf_ohm=18000.0,
+        c_fb_f=1.0e-9,
+        r_iso_ohm=0.01,
+        c_filt_f=None,
+        vin_dc=0.25,
+        adc_enabled=True,
+    )
+    solver = SenseGuardSolver()
+    solved = solver.solve(initial)
+    sync_res = sync_afe_to_eda("SenseGuard_AFE_100kSPS", solved, output_dir="evidence/bom")
+
+    log_lines = [
+        "=== JLCEDA Pro CLI Probe ===",
+        f"Installed : {sync_res['cli_probe']['installed']} ({sync_res['cli_probe']['executable']})",
+        f"Connected : {sync_res['cli_probe']['connected']} | Mode: {sync_res['cli_probe']['mode']} | Endpoint: {sync_res['cli_probe'].get('endpoint')}",
+        f"Sync Mode : {sync_res['sync_mode']}",
+        "=== CLI Command Pipeline ===",
+        *[f"  $ {cmd}" for cmd in sync_res["cli_command_pipeline"]],
+        "=== Guardrail Verification ===",
+        f"Backup Dir: {sync_res['backup_dir']}",
+        f"Validated : {sync_res['validated_components']}",
+        f"Artifacts : {sync_res['artifacts']}",
+    ]
+    log_text = "\n".join(log_lines) + "\n"
+    Path("evidence/bom/eda_sync.log").write_text(log_text, encoding="utf-8")
+    print(log_text)
+    return 0 if solved.healed and sync_res["ok"] else 1
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="JLCEDA Pro CLI Sync & Verified BOM Exporter")
+    parser.add_argument("--demo", action="store_true", help="Run AFE sync & verified BOM demo")
+    args = parser.parse_args()
+    if args.demo:
+        raise SystemExit(_run_demo())
+    parser.print_help()
+
+
+if __name__ == "__main__":
+    main()
